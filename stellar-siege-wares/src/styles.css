@@ -1,0 +1,170 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-display: "Orbitron", system-ui, sans-serif;
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --shadow-glow: 0 0 60px -10px color-mix(in oklab, var(--primary) 60%, transparent);
+  --shadow-card: 0 20px 60px -20px oklch(0.05 0.02 290 / 0.6);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Dark-first premium purple/black/white */
+  --background: oklch(0.10 0.02 290);
+  --foreground: oklch(0.98 0.005 290);
+
+  --card: oklch(0.14 0.025 290);
+  --card-foreground: oklch(0.98 0.005 290);
+
+  --popover: oklch(0.12 0.025 290);
+  --popover-foreground: oklch(0.98 0.005 290);
+
+  --primary: oklch(0.62 0.24 295);
+  --primary-foreground: oklch(0.99 0.005 290);
+  --primary-glow: oklch(0.72 0.26 300);
+
+  --secondary: oklch(0.20 0.04 290);
+  --secondary-foreground: oklch(0.98 0.005 290);
+
+  --muted: oklch(0.18 0.03 290);
+  --muted-foreground: oklch(0.72 0.03 290);
+
+  --accent: oklch(0.55 0.28 305);
+  --accent-foreground: oklch(0.99 0.005 290);
+
+  --destructive: oklch(0.62 0.24 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.70 0.18 155);
+
+  --border: oklch(0.25 0.04 290 / 0.6);
+  --input: oklch(0.20 0.04 290);
+  --ring: oklch(0.62 0.24 295);
+}
+
+.dark {
+  /* same as :root since we ship dark-first */
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { background: var(--color-background); color: var(--color-foreground); font-family: var(--font-body); }
+  body {
+    background-image:
+      radial-gradient(60% 50% at 50% 0%, color-mix(in oklab, var(--color-primary) 18%, transparent) 0%, transparent 60%),
+      radial-gradient(40% 35% at 90% 20%, color-mix(in oklab, var(--color-accent) 12%, transparent) 0%, transparent 70%),
+      linear-gradient(180deg, var(--color-background), oklch(0.06 0.02 290));
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-heading); letter-spacing: -0.01em; }
+  ::selection { background: color-mix(in oklab, var(--color-primary) 50%, transparent); color: white; }
+}
+
+@utility font-display { font-family: var(--font-display); letter-spacing: 0.02em; }
+@utility font-heading { font-family: var(--font-heading); }
+
+@utility glass {
+  background: color-mix(in oklab, var(--color-card) 65%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 18%, transparent);
+}
+
+@utility glass-strong {
+  background: color-mix(in oklab, var(--color-card) 85%, transparent);
+  backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--color-primary) 25%, transparent);
+}
+
+@utility text-gradient {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-glow) 50%, oklch(0.95 0.05 295) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glow-primary {
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-primary) 40%, transparent), 0 20px 80px -20px color-mix(in oklab, var(--color-primary) 50%, transparent);
+}
+
+@utility btn-hero {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-glow));
+  color: var(--color-primary-foreground);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 40px -10px color-mix(in oklab, var(--color-primary) 70%, transparent);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 20px 60px -10px color-mix(in oklab, var(--color-primary) 80%, transparent); filter: brightness(1.08); }
+  &:active { transform: translateY(0); }
+}
+
+@utility card-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  &:hover {
+    transform: translateY(-6px);
+    border-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
+    box-shadow: 0 30px 80px -30px color-mix(in oklab, var(--color-primary) 50%, transparent);
+  }
+}
+
+@keyframes snow-fall {
+  0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(110vh) translateX(40px); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@utility animate-float { animation: float 6s ease-in-out infinite; }
+
+@utility scroll-fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  &.in-view { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: oklch(0.08 0.02 290); }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--color-primary), var(--color-accent)); border-radius: 10px; }
